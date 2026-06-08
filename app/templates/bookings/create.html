@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Create Booking | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<style>
+    .booking-wrap {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .booking-title {
+        color: #ffffff;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .booking-text {
+        color: #9aa0aa;
+        margin-bottom: 24px;
+    }
+
+    .booking-card,
+    .summary-card,
+    .policy-card {
+        background: rgba(17, 20, 27, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    .booking-card {
+        padding: 28px;
+    }
+
+    .booking-label {
+        color: #f3f3f3;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .booking-input,
+    .booking-select,
+    .booking-textarea {
+        background-color: #21252d !important;
+        color: #ffffff !important;
+        border: 1px solid #3a3f4b !important;
+        border-radius: 14px !important;
+        min-height: 52px;
+        box-shadow: none !important;
+    }
+
+    .booking-input::placeholder,
+    .booking-textarea::placeholder {
+        color: #9aa0aa !important;
+    }
+
+    .booking-input:focus,
+    .booking-select:focus,
+    .booking-textarea:focus {
+        border-color: #f4c542 !important;
+        box-shadow: 0 0 0 0.2rem rgba(244, 197, 66, 0.18) !important;
+    }
+
+    .booking-select option {
+        background: #21252d;
+        color: #ffffff;
+    }
+
+    .booking-select option:checked,
+    .booking-select option:hover {
+        background: #f4c542;
+        color: #111111;
+    }
+
+    .summary-card,
+    .policy-card {
+        padding: 28px;
+    }
+
+    .summary-card h4,
+    .policy-card h5,
+    .policy-card h4 {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .summary-card ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    .summary-card li {
+        color: #adb4c0;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .summary-card li i {
+        color: #f4c542;
+    }
+
+    .policy-card p {
+        color: #adb4c0;
+        margin-bottom: 0;
+    }
+
+    .booking-submit {
+        background: linear-gradient(135deg, #f4c542, #d9a82f);
+        border: none;
+        color: #111;
+        font-weight: 700;
+        border-radius: 14px;
+        min-height: 54px;
+    }
+
+    .booking-submit:hover {
+        background: linear-gradient(135deg, #ffd65a, #e1b63b);
+        color: #111;
+    }
+
+    .form-check-input {
+        background-color: #21252d;
+        border-color: #5b6170;
+    }
+
+    .form-check-input:checked {
+        background-color: #f4c542;
+        border-color: #f4c542;
+    }
+
+    .form-check-label {
+        color: #d7dbe2;
+    }
+</style>
+
+<section class="py-5 booking-wrap">
+    <div class="container py-3">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h1 class="booking-title">Book Your Experience</h1>
+                <p class="booking-text">
+                    Choose your package, time slot, and add-ons. Every booking is reviewed and confirmed based on availability.
+                </p>
+
+                <div class="booking-card">
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                {{ form.full_name.label(class="booking-label") }}
+                                {{ form.full_name(class="form-control form-control-lg booking-input", placeholder="Full name") }}
+                                {% for error in form.full_name.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.email.label(class="booking-label") }}
+                                {{ form.email(class="form-control form-control-lg booking-input", placeholder="Email address") }}
+                                {% for error in form.email.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-0">
+                            <div class="col-md-6">
+                                {{ form.phone.label(class="booking-label mt-3") }}
+                                {{ form.phone(class="form-control form-control-lg booking-input", placeholder="Phone number") }}
+                                {% for error in form.phone.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.booking_type.label(class="booking-label mt-3") }}
+                                {{ form.booking_type(class="form-select form-select-lg booking-select") }}
+                                {% for error in form.booking_type.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-0">
+                            <div class="col-md-6">
+                                {{ form.event_date.label(class="booking-label mt-3") }}
+                                {{ form.event_date(class="form-control form-control-lg booking-input", placeholder="YYYY-MM-DD") }}
+                                {% for error in form.event_date.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.event_time.label(class="booking-label mt-3") }}
+                                {{ form.event_time(class="form-select form-select-lg booking-select") }}
+                                {% for error in form.event_time.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-0">
+                            <div class="col-md-6">
+                                {{ form.quantity.label(class="booking-label mt-3") }}
+                                {{ form.quantity(class="form-control form-control-lg booking-input", min="1", max="10") }}
+                                {% for error in form.quantity.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.add_ons.label(class="booking-label mt-3") }}
+                                {{ form.add_ons(class="form-select form-select-lg booking-select") }}
+                                {% for error in form.add_ons.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            {{ form.budget.label(class="booking-label") }}
+                            {{ form.budget(class="form-select form-select-lg booking-select") }}
+                            {% for error in form.budget.errors %}
+                                <small class="text-danger">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mt-3">
+                            {{ form.notes.label(class="booking-label") }}
+                            {{ form.notes(class="form-control booking-textarea", rows="4", placeholder="Tell us about your request or special instructions") }}
+                            {% for error in form.notes.errors %}
+                                <small class="text-danger">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-check mt-4 mb-4">
+                            {{ form.agree_policy(class="form-check-input") }}
+                            {{ form.agree_policy.label(class="form-check-label") }}
+                            {% for error in form.agree_policy.errors %}
+                                <div><small class="text-danger">{{ error }}</small></div>
+                            {% endfor %}
+                        </div>
+
+                        {{ form.submit(class="btn booking-submit w-100") }}
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="summary-card mb-4">
+                        <h4 class="mb-3">Booking Summary</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> Time-slot booking</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Limited ticket control</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Digital QR pass support</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Add-ons and bundles</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Manual verification option</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h5 class="mb-3">Policy Notice</h5>
+                        <p>
+                            All bookings are subject to verification, availability, and event policy approval. Payments may be split into deposit and balance where applicable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

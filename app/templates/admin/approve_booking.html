@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Approve Booking | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="fw-bold mb-2">Approve Booking</h1>
+                    <p class="text-secondary mb-0">Review this booking before confirming it.</p>
+                </div>
+                <a href="{{ url_for('admin.bookings') }}" class="btn btn-outline-light">Back to Bookings</a>
+            </div>
+        </div>
+
+        <div class="glass-card p-4">
+            {% if booking %}
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="p-4 rounded-4 bg-dark border border-secondary">
+                        <h3 class="h4 mb-4">Booking Details</h3>
+                        <p><span class="text-secondary">ID:</span> #{{ booking.id }}</p>
+                        <p><span class="text-secondary">Client:</span> {{ booking.client_name }}</p>
+                        <p><span class="text-secondary">Type:</span> {{ booking.booking_type }}</p>
+                        <p><span class="text-secondary">Date:</span> {{ booking.booking_date }}</p>
+                        <p><span class="text-secondary">Time:</span> {{ booking.booking_time }}</p>
+                        <p><span class="text-secondary">Status:</span> {{ booking.status }}</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="p-4 rounded-4 bg-dark border border-success">
+                        <h3 class="h5 mb-3">Confirm Approval</h3>
+                        <p class="text-secondary">Click approve to mark this booking as approved.</p>
+                        <form method="POST">
+                            <button type="submit" class="btn btn-success w-100">Approve Booking</button>
+                        </form>
+                        <a href="{{ url_for('admin.bookings') }}" class="btn btn-outline-light w-100 mt-2">Cancel</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+Flask
+Flask-Login
+Flask-WTF
+email-validator
+python-dotenv
+Werkzeug
+pymysql
+qrcode[pil]
+Pillow
+requests
+Flask==3.0.3
+Flask-Login==0.6.3
+mysql-connector-python==9.0.0
+Werkzeug==3.0.3
+Flask-WTF
+WTForms
+email_validator

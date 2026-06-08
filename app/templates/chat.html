@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .chat-window {
+        display: flex; 
+        flex-direction: column; 
+        gap: 15px; 
+        padding: 20px; 
+        height: 400px; 
+        overflow-y: auto; 
+        background: #ffffff;
+    }
+    .msg-wrapper { max-width: 75%; }
+    
+    /* User: Left Side, Grey */
+    .msg-user { align-self: flex-start; text-align: left; }
+    .bg-user { background: #eeeeee; border-radius: 0 15px 15px 15px; }
+
+    /* Admin: Right Side, Green */
+    .msg-admin { align-self: flex-end; text-align: right; }
+    .bg-admin { background: #dcf8c6; border-radius: 15px 0 15px 15px; }
+
+    .bubble {
+        color: black; 
+        padding: 10px 15px; 
+        display: inline-block; 
+        word-wrap: break-word;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="chat-container" style="max-width: 600px; margin: 20px auto; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif; background: white;">
+    <div class="chat-header" style="background: #f4c542; color: black; padding: 10px 15px; border-radius: 8px 8px 0 0; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+       <span><i class="fas fa-comments"></i> Chat with Admin </span>
+
+        <a href="https://wa.me/2349014409340?text=Hello,%20I%20have%20a%20question%20about%20my%20booking" 
+           target="_blank" 
+           style="color: #25D366; font-size: 20px; background: white; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+    
+    <div id="chat-window" class="chat-window">
+        {% for msg in history %}
+            <div class="msg-wrapper {{ 'msg-user' if msg.sent_by == 'user' else 'msg-admin' }}">
+                <small style="color: #888; display: block; margin-bottom: 2px;">
+                    {# Fallback for naming consistency #}
+                    {{ msg.sender_name or msg.username or 'Unknown' }}({{ msg.sent_by }})
+                </small>
+                <div class="bubble {{ 'bg-user' if msg.sent_by == 'user' else 'bg-admin' }}">
+                    {{ msg.message_text }}
+                </div>
+            </div>
+        {% endfor %}
+    </div> 
+    
+    <div style="display: flex; padding: 10px; border-top: 1px solid #ddd;">
+        <input type="text" id="msg-input" placeholder="Type your message..." required 
+               style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; outline: none; color: black;">
+        <button type="button" onclick="sendMessage()" style="margin-left: 10px; background: #f4c542; color: black; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            Send
+        </button>
+    </div>
+    
+    <audio id="chat-ping" src="https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3" preload="auto"></audio>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+    const socket = io();
+    const chatWindow = document.getElementById('chat-window');
+    const chatAudio = document.getElementById('chat-ping');
+
+    const CURRENT_USER_NAME = {{ current_user.username | default('Guest') | tojson }};
+    const IS_ADMIN = {{ 'true' if current_user and current_user.is_admin else 'false' }};
+
+    socket.on('display_message', function(data) {
+        const isUser = data.sent_by === 'user';
+        const wrapperClass = isUser ? 'msg-user' : 'msg-admin';
+        const bubbleClass = isUser ? 'bg-user' : 'bg-admin';
+        const name = data.sender_name || data.username || 'Guest';
+
+        chatWindow.innerHTML += `
+            <div class="msg-wrapper ${wrapperClass}">
+                <small style="color: #888; display: block; margin-bottom: 2px;">
+                    ${name}(${data.sent_by})
+                </small>
+                <div class="bubble ${bubbleClass}">${data.message}</div>
+            </div>`;
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        if (name !== CURRENT_USER_NAME) {
+            chatAudio.play().catch(error => {
+                console.log("Audio play failed (waiting for user interaction):", error);
+            });
+        }
+    });
+
+    function sendMessage() {
+        const input = document.getElementById('msg-input');
+        if (!input.value.trim()) return;
+
+        socket.emit('message_event', {
+            message: input.value,
+            sender_name: CURRENT_USER_NAME,
+            sent_by: IS_ADMIN ? 'admin' : 'user'
+        });
+        input.value = "";
+    }
+</script>
+{% endblock %}

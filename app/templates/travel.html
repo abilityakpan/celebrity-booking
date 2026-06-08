@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Travel | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="mb-5">
+            <p class="text-warning fw-semibold text-uppercase mb-2">Travel</p>
+            <h1 class="display-5 fw-bold">Luxury travel made simple</h1>
+            <p class="text-secondary lead">Book premium travel support for events, airport transfers, hotel arrangements, and celebrity tours.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="p-4 rounded-4 bg-dark text-light h-100 shadow-sm border border-secondary">
+                    <h3 class="h4">Airport Transfers</h3>
+                    <p class="text-secondary">Smooth pick-up and drop-off services for guests, artists, and VIP clients.</p>
+                    <ul class="text-secondary">
+                        <li>Private driver support.</li>
+                        <li>Luxury vehicle options.</li>
+                        <li>Flight-to-hotel coordination.</li>
+                    </ul>
+                    <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Book Transfer</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="p-4 rounded-4 bg-dark text-light h-100 shadow-sm border border-secondary">
+                    <h3 class="h4">Event Travel Packages</h3>
+                    <p class="text-secondary">Travel planning for concerts, private events, brand trips, and luxury appearances.</p>
+                    <ul class="text-secondary">
+                        <li>Hotel booking assistance.</li>
+                        <li>Premium event transport.</li>
+                        <li>Flexible travel arrangements.</li>
+                    </ul>
+                    <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Plan Travel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

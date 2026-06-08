@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}View Booking | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="fw-bold mb-2">Booking Details</h1>
+                    <p class="text-secondary mb-0">View full information for this booking request.</p>
+                </div>
+                <a href="{{ url_for('admin.bookings') }}" class="btn btn-outline-light">Back to Bookings</a>
+            </div>
+        </div>
+
+        <div class="glass-card p-4">
+            {% if booking %}
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="p-4 rounded-4 bg-dark border border-secondary h-100">
+                        <h3 class="h4 mb-4">Client Information</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <p class="text-secondary mb-1">Booking ID</p>
+                                <p class="fw-semibold mb-0">#{{ booking.id }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="text-secondary mb-1">Client Name</p>
+                                <p class="fw-semibold mb-0">{{ booking.client_name }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="text-secondary mb-1">Booking Type</p>
+                                <p class="fw-semibold mb-0">{{ booking.booking_type }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="text-secondary mb-1">Status</p>
+                                <p class="fw-semibold mb-0">
+                                    <span class="badge bg-warning text-dark">{{ booking.status }}</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="text-secondary mb-1">Date</p>
+                                <p class="fw-semibold mb-0">{{ booking.booking_date }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="text-secondary mb-1">Time</p>
+                                <p class="fw-semibold mb-0">{{ booking.booking_time }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="p-4 rounded-4 bg-dark border border-warning h-100">
+                        <h3 class="h5 mb-3">Actions</h3>
+                        <div class="d-grid gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-success"
+                                data-confirm-url="{{ url_for('admin.approve_booking', booking_id=booking.id) }}"
+                                data-confirm-title="Approve Booking"
+                                data-confirm-message="Are you sure you want to approve booking #{{ booking.id }}?"
+                                data-confirm-class="btn-success">
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-danger"
+                                data-confirm-url="{{ url_for('admin.reject_booking', booking_id=booking.id) }}"
+                                data-confirm-title="Reject Booking"
+                                data-confirm-message="Are you sure you want to reject booking #{{ booking.id }}?"
+                                data-confirm-class="btn-danger">
+                                Reject
+                            </button>
+
+                            <a href="{{ url_for('admin.bookings') }}" class="btn btn-outline-light">
+                                Back
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-danger mb-0">
+                Booking not found.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

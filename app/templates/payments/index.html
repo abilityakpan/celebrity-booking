@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Payments | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<style>
+    .payments-hero {
+        background: rgba(17, 20, 27, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    .payments-title {
+        color: #ffffff;
+        font-weight: 800;
+    }
+
+    .payments-text {
+        color: #9aa0aa;
+    }
+
+    .payments-btn {
+        background: linear-gradient(135deg, #f4c542, #d9a82f);
+        border: none;
+        color: #111;
+        font-weight: 700;
+        border-radius: 14px;
+        padding: 14px 24px;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .payments-btn:hover {
+        background: linear-gradient(135deg, #ffd65a, #e1b63b);
+        color: #111;
+    }
+
+    .payments-card {
+        background: rgba(17, 20, 27, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .payments-card h5 {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .payments-card p,
+    .payments-card li {
+        color: #adb4c0;
+    }
+
+    .payments-card ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    .payments-card li {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .payments-card li i {
+        color: #f4c542;
+    }
+</style>
+
+<section class="py-5">
+    <div class="container py-4">
+        <div class="payments-hero p-5 mb-4 text-center">
+            <h1 class="payments-title mb-3">Payments</h1>
+            <p class="payments-text mb-4">
+                Continue to checkout, review your booking, and complete your payment securely.
+            </p>
+            <a href="{{ url_for('bookings.create_booking') }}" class="payments-btn">
+                Go to Booking
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="payments-card p-4 h-100">
+                    <h5 class="mb-3">Payment Options</h5>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> Paystack gateway support</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Secure booking verification</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Deposit and balance handling</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Payment confirmation tracking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="payments-card p-4 h-100">
+                    <h5 class="mb-3">Next Step</h5>
+                    <p class="mb-4">
+                        Select a booking first, then proceed to checkout to complete your payment.
+                    </p>
+                    <a href="{{ url_for('bookings.create_booking') }}" class="payments-btn">
+                        Start Checkout Flow
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

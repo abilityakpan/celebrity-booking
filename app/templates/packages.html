@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Packages | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="mb-5">
+            <p class="text-warning fw-semibold text-uppercase mb-2">Packages</p>
+            <h1 class="display-5 fw-bold">Choose the right experience package</h1>
+            <p class="text-secondary lead">Flexible options for private sessions, premium travel, and corporate bookings.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-secondary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Standard Package</h5>
+                        <p class="card-text text-secondary">Great for quick meetups and simple booking experiences.</p>
+                        <ul class="text-secondary">
+                            <li>Photo session</li>
+                            <li>Short meet & greet</li>
+                            <li>Basic booking support</li>
+                        </ul>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Choose Standard</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-warning shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">VIP Package</h5>
+                        <p class="card-text text-secondary">Premium access with private interaction and exclusive treatment.</p>
+                        <ul class="text-secondary">
+                            <li>VIP meet & greet</li>
+                            <li>Private time with celebrity</li>
+                            <li>Priority support</li>
+                        </ul>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Choose VIP</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-secondary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Elite Package</h5>
+                        <p class="card-text text-secondary">Full premium experience for luxury clients and special events.</p>
+                        <ul class="text-secondary">
+                            <li>Backstage access</li>
+                            <li>Luxury travel support</li>
+                            <li>Custom event arrangement</li>
+                        </ul>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Choose Elite</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

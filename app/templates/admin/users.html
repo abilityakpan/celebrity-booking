@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container-fluid px-4 py-3">
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="fw-bold mb-2">User Management</h1>
+                    <p class="text-secondary mb-0">View platform users, roles, and verification status.</p>
+                </div>
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-light">Back to Dashboard</a>
+            </div>
+        </div>
+
+        <div class="glass-card p-4">
+            <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle mb-0">
+                    <thead>
+                        <tr class="text-secondary">
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Verified</th>
+                            <th>Joined</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1</td>
+                            <td>admin</td>
+                            <td>admin@celebrity.com</td>
+                            <td><span class="badge bg-danger">Admin</span></td>
+                            <td><span class="badge bg-success">Yes</span></td>
+                            <td>2026-04-01</td>
+                            <td><a href="#" class="btn btn-sm btn-outline-light">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>#2</td>
+                            <td>johndoe</td>
+                            <td>john@example.com</td>
+                            <td><span class="badge bg-secondary">User</span></td>
+                            <td><span class="badge bg-warning text-dark">No</span></td>
+                            <td>2026-04-08</td>
+                            <td class="d-flex gap-2">
+                                <a href="#" class="btn btn-sm btn-success">Verify</a>
+                                <a href="#" class="btn btn-sm btn-outline-light">View</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#3</td>
+                            <td>brandx</td>
+                            <td>contact@brandx.com</td>
+                            <td><span class="badge bg-info text-dark">Manager</span></td>
+                            <td><span class="badge bg-success">Yes</span></td>
+                            <td>2026-04-15</td>
+                            <td><a href="#" class="btn btn-sm btn-outline-light">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Bookings | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container-fluid px-4 py-3">
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="fw-bold mb-2">Booking Management</h1>
+                    <p class="text-secondary mb-0">Review, approve, and manage booking requests.</p>
+                </div>
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-light">Back to Dashboard</a>
+            </div>
+        </div>
+
+        <div class="glass-card p-4">
+            <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle mb-0">
+                    <thead>
+                        <tr class="text-secondary">
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>#{{ booking.id }}</td>
+                            <td>{{ booking.client_name }}</td>
+                            <td>{{ booking.booking_type }}</td>
+                            <td>{{ booking.booking_date }}</td>
+                            <td>{{ booking.booking_time }}</td>
+                            <td>
+                                {% if booking.status|lower == 'pending' %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif booking.status|lower == 'review' %}
+                                    <span class="badge bg-info text-dark">Review</span>
+                                {% elif booking.status|lower in ['approved', 'confirmed'] %}
+                                    <span class="badge bg-success">Confirmed</span>
+                                {% elif booking.status|lower == 'rejected' %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ booking.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a href="{{ url_for('admin.view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-outline-light">
+                                        View
+                                    </a>
+
+                                    {% if booking.status|lower not in ['approved', 'confirmed', 'rejected'] %}
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-success"
+                                            data-confirm-url="{{ url_for('admin.approve_booking', booking_id=booking.id) }}"
+                                            data-confirm-title="Approve Booking"
+                                            data-confirm-message="Are you sure you want to approve booking #{{ booking.id }}?"
+                                            data-confirm-class="btn-success">
+                                            Approve
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-danger"
+                                            data-confirm-url="{{ url_for('admin.reject_booking', booking_id=booking.id) }}"
+                                            data-confirm-title="Reject Booking"
+                                            data-confirm-message="Are you sure you want to reject booking #{{ booking.id }}?"
+                                            data-confirm-class="btn-danger">
+                                            Reject
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-secondary py-4">No bookings found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

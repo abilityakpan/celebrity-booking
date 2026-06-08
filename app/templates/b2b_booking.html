@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}B2B Booking | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="mb-5">
+            <p class="text-warning fw-semibold text-uppercase mb-2">B2B Booking</p>
+            <h1 class="display-5 fw-bold">Corporate and brand partnerships</h1>
+            <p class="text-secondary lead">Schedule celebrity appearances, brand collaborations, campaigns, and business event bookings.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-secondary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Brand Campaigns</h5>
+                        <p class="card-text text-secondary">Book celebrity appearances for product launches, ads, and promotions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-secondary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Corporate Events</h5>
+                        <p class="card-text text-secondary">Hire talent for conferences, dinners, award nights, and private functions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-secondary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Partnership Deals</h5>
+                        <p class="card-text text-secondary">Create long-term booking arrangements and strategic brand partnerships.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 p-4 rounded-4 bg-dark text-light border border-warning">
+            <h3 class="h4">Start your business booking</h3>
+            <p class="text-secondary mb-4">Submit your request and our team will respond with available options and pricing.</p>
+            <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Submit Request</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

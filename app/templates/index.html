@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}Celebrity Experiences{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --gold: #f4c542;
+        --gold-dark: #d9a82f;
+        --bg-card: rgba(17, 20, 27, 0.96);
+        --border-soft: rgba(255, 255, 255, 0.08);
+        --text-muted: #aab2bf;
+    }
+
+    .hero-wrap {
+        background:
+            radial-gradient(circle at top right, rgba(244, 197, 66, 0.12), transparent 32%),
+            linear-gradient(180deg, rgba(10, 12, 18, 0.98), rgba(17, 20, 27, 0.98));
+        border: 1px solid var(--border-soft);
+        border-radius: 28px;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .hero-wrap::after {
+        content: "";
+        position: absolute;
+        inset: auto -20% -20% auto;
+        width: 240px;
+        height: 240px;
+        background: rgba(244, 197, 66, 0.08);
+        border-radius: 50%;
+        filter: blur(10px);
+        pointer-events: none;
+    }
+
+    .brand-badge {
+        width: 44px;
+        height: 44px;
+        background: var(--gold);
+        color: #111;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        box-shadow: 0 10px 25px rgba(244, 197, 66, 0.18);
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 6vw, 5rem);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        font-weight: 900;
+    }
+
+    .hero-text {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        max-width: 560px;
+    }
+
+    .btn-gold {
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        color: #111;
+        border: none;
+        font-weight: 800;
+        border-radius: 16px;
+        padding: 0.9rem 1.3rem;
+        box-shadow: 0 12px 30px rgba(244, 197, 66, 0.16);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+        box-shadow: 0 16px 36px rgba(244, 197, 66, 0.24);
+    }
+
+    .btn-outline-lux {
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #fff;
+        border-radius: 16px;
+        padding: 0.9rem 1.3rem;
+        font-weight: 700;
+        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline-lux:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .stat-card,
+    .feature-card,
+    .value-card,
+    .testimonial-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: 22px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .stat-card:hover,
+    .feature-card:hover,
+    .value-card:hover,
+    .testimonial-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(244, 197, 66, 0.22);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.30);
+    }
+
+    .section-label {
+        color: var(--gold);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+    }
+
+    .section-title {
+        font-weight: 900;
+        letter-spacing: -0.04em;
+    }
+
+    .muted {
+        color: var(--text-muted);
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
+        color: #dfe5ee;
+    }
+
+    .live-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #2fe07b;
+        box-shadow: 0 0 0 0 rgba(47, 224, 123, 0.55);
+        animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(47, 224, 123, 0.55); }
+        70% { box-shadow: 0 0 0 12px rgba(47, 224, 123, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(47, 224, 123, 0); }
+    }
+
+    .floating-img {
+        border-radius: 24px;
+        width: 100%;
+        max-height: 380px;
+        object-fit: cover;
+        transform: scale(1);
+        transition: transform 0.4s ease;
+    }
+
+    .floating-img:hover {
+        transform: scale(1.02);
+    }
+
+    .section-space {
+        padding: 5rem 0;
+    }
+
+    .icon-badge {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(244, 197, 66, 0.12);
+        color: var(--gold);
+        font-size: 1.15rem;
+    }
+
+    .mini-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .mini-list li {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        margin-bottom: 0.9rem;
+        color: #d5dbe5;
+    }
+
+    .mini-list i {
+        color: var(--gold);
+        margin-top: 0.2rem;
+    }
+</style>
+
+<section class="section-space">
+    <div class="container">
+        <div class="hero-wrap p-4 p-md-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="brand-badge">CE</div>
+                        <div>
+                            <div class="fw-bold fs-5">Celebrity Experiences</div>
+                            <div class="muted small d-flex align-items-center gap-2">
+                                <span class="live-dot"></span>
+                                Premium booking platform
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title mb-4">
+                        We create celebrity experiences from booking to boarding to backstage.
+                    </h1>
+
+                    <p class="hero-text mb-4">
+                        Book meet & greet sessions, luxury travel, full event packages, and brand celebrity appearances with a smooth premium experience.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="#packages" class="btn btn-gold btn-lg">Explore Packages</a>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-outline-lux btn-lg">Book a Celebrity</a>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="pill"><i class="fa-solid fa-shield-halved text-warning"></i> Secure booking</span>
+                        <span class="pill"><i class="fa-solid fa-star text-warning"></i> VIP access</span>
+                        <span class="pill"><i class="fa-solid fa-clock text-warning"></i> 24/7 availability</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="feature-card p-3 p-md-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <div class="section-label">Featured Experience</div>
+                                <h2 class="h2 fw-bold mb-0">VIP Meet & Greet</h2>
+                            </div>
+                            <span class="pill" style="color: #f4c542; border-color: rgba(244,197,66,.2);">
+                                <span class="live-dot"></span> Limited Slots
+                            </span>
+                        </div>
+
+                        <img src="{{ url_for('static', filename='img/featured.jpg') }}" alt="Featured experience" class="floating-img mb-4">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="value-card p-4 h-100">
+                                    <div class="icon-badge mb-3"><i class="fa-solid fa-camera"></i></div>
+                                    <h3 class="h5 fw-bold">Standard Pass</h3>
+                                    <p class="muted mb-0">Quick photo + handshake experience for fans and guests.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="value-card p-4 h-100">
+                                    <div class="icon-badge mb-3"><i class="fa-solid fa-comment-dots"></i></div>
+                                    <h3 class="h5 fw-bold">VIP Experience</h3>
+                                    <p class="muted mb-0">Private chat, photos, and exclusive premium access.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="value-card p-4 mt-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-badge"><i class="fa-solid fa-utensils"></i></div>
+                                <div>
+                                    <div class="section-label mb-1">Elite Access</div>
+                                    <div class="fw-semibold">Dinner / Hangout / Behind-the-Scenes Vibe</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-md-4">
+                    <div class="stat-card p-4 text-center h-100">
+                        <div class="fs-1 fw-black text-warning">100+</div>
+                        <div class="muted">Premium experiences</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card p-4 text-center h-100">
+                        <div class="fs-1 fw-black text-warning">24/7</div>
+                        <div class="muted">Booking support</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card p-4 text-center h-100">
+                        <div class="fs-1 fw-black text-warning">QR</div>
+                        <div class="muted">Digital pass entry</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="packages" class="section-space pt-0">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+            <div>
+                <div class="section-label">Services</div>
+                <h2 class="section-title mb-2">Designed for premium moments</h2>
+            </div>
+            <p class="muted mb-0" style="max-width: 520px;">
+                Smooth workflows, luxury presentation, and simple booking actions that feel high-end and clear.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card p-4 h-100">
+                    <div class="icon-badge mb-3"><i class="fa-solid fa-users"></i></div>
+                    <h3 class="h5 fw-bold">Celebrity Meetups</h3>
+                    <p class="muted mb-0">Private photo sessions, meet & greet events, and premium fan moments.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 h-100">
+                    <div class="icon-badge mb-3"><i class="fa-solid fa-plane-departure"></i></div>
+                    <h3 class="h5 fw-bold">Luxury Travel</h3>
+                    <p class="muted mb-0">First-class transfers, hotel arrangements, and airport-to-event support.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 h-100">
+                    <div class="icon-badge mb-3"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3 class="h5 fw-bold">B2B Booking</h3>
+                    <p class="muted mb-0">Brand campaigns, corporate appearances, and event collaboration packages.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space pt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="feature-card p-4 p-md-5 h-100">
+                    <div class="section-label">How it works</div>
+                    <h2 class="section-title mb-3">Simple booking. Premium delivery.</h2>
+                    <ul class="mini-list">
+                        <li><i class="fa-solid fa-circle-check"></i><span>Choose an experience or package from the homepage.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Create your booking with event details and preferences.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Proceed to secure payment and receive confirmation.</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="testimonial-card p-4 p-md-5 h-100">
+                    <div class="section-label">Why users love it</div>
+                    <h2 class="section-title mb-3">Built for trust and polish</h2>
+                    <p class="muted mb-4">
+                        A premium interface, clear navigation, and simple call-to-action flow make the site feel professional and easy to use.
+                    </p>
+                    <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-gold">Start Booking</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

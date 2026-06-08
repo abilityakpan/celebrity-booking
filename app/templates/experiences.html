@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Experiences | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="mb-5">
+            <p class="text-warning fw-semibold text-uppercase mb-2">Experiences</p>
+            <h1 class="display-5 fw-bold">Exclusive celebrity experiences</h1>
+            <p class="text-secondary lead">Explore premium meetups, VIP access, backstage sessions, and private moments designed for unforgettable memories.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='img/featured.jpg') }}" class="card-img-top" alt="VIP Meet & Greet">
+                    <div class="card-body">
+                        <h5 class="card-title">VIP Meet & Greet</h5>
+                        <p class="card-text text-secondary">Private photo sessions, autograph moments, and premium guest interactions.</p>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='img/featured.jpg') }}" class="card-img-top" alt="Backstage Access">
+                    <div class="card-body">
+                        <h5 class="card-title">Backstage Access</h5>
+                        <p class="card-text text-secondary">Go behind the scenes and enjoy a once-in-a-lifetime premium experience.</p>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Reserve Slot</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 bg-dark text-light border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='img/featured.jpg') }}" class="card-img-top" alt="Private Hangout">
+                    <div class="card-body">
+                        <h5 class="card-title">Private Hangout</h5>
+                        <p class="card-text text-secondary">A relaxed premium session with dinner, hangout, and exclusive interaction.</p>
+                        <a href="{{ url_for('bookings.create_booking') }}" class="btn btn-warning fw-semibold">Get Access</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

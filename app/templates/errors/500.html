@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}500 Server Error | Celebrity Experiences{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container py-5 text-center">
+        <div class="glass-card p-5 mx-auto" style="max-width: 700px;">
+            <div class="mb-4">
+                <i class="fa-solid fa-gears fa-4x text-warning"></i>
+            </div>
+            <h1 class="display-3 fw-bold mb-3">500</h1>
+            <h2 class="fw-semibold mb-3">Internal Server Error</h2>
+            <p class="text-secondary mb-4">
+                Something went wrong on our side. Please try again later or return to the homepage.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{{ url_for('main.index') }}" class="btn btn-warning text-dark fw-semibold">
+                    Back to Home
+                </a>
+                <a href="javascript:location.reload()" class="btn btn-outline-light">
+                    Refresh Page
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
